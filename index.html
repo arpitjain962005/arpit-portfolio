@@ -54,8 +54,8 @@ a{color:inherit;text-decoration:none;}
 #doc{position:relative;z-index:10;}
 
 /* ============ HERO — THE KEEP ============ */
-#hero{position:relative;min-height:96vh;padding-top:8vh;display:flex;flex-direction:column;align-items:center;text-align:center;}
-#castle{position:absolute;left:0;right:0;bottom:0;height:82vh;z-index:1;pointer-events:none;}
+#hero{position:relative;min-height:96vh;padding-top:3vh;display:flex;flex-direction:column;align-items:center;text-align:center;}
+#castle{position:absolute;left:0;right:0;bottom:0;height:72vh;z-index:1;pointer-events:none;}
 #castle svg{width:100%;height:100%;display:block;}
 .win{animation:winflick 5s infinite ease-in-out;}
 @keyframes winflick{0%,100%{opacity:.95}30%{opacity:.5}62%{opacity:1}80%{opacity:.68}}
@@ -417,16 +417,19 @@ em,i{font-weight:600;}
   .folio p{font-size:16.5px;}
 }
 
-/* ---------- contrast fixes ---------- */
+/* ---------- hero text legibility: a tight pool behind the text, not a blanket over the castle ---------- */
 .hero-inner::before{
-  left:-20%;right:-20%;top:-20%;bottom:-30%;
-  background:
-    radial-gradient(62% 58% at 50% 42%,rgba(4,3,10,.90),rgba(4,3,10,.56) 58%,transparent 78%),
-    linear-gradient(180deg,transparent,rgba(4,3,10,.60) 36%,rgba(4,3,10,.70) 74%,transparent);
-  filter:blur(16px);
+  left:2%;right:2%;top:-8%;bottom:40%;
+  background:radial-gradient(56% 72% at 50% 36%,rgba(6,5,14,.68),rgba(6,5,14,.34) 54%,transparent 76%);
+  filter:blur(26px);
 }
-.hero-lede{color:#E7DCC3;font-weight:500;font-size:clamp(16.5px,1.65vw,19.5px);}
-.overline{color:#C2A868;}
+.hero-lede{color:#EBE0C8;font-weight:500;font-size:clamp(16.5px,1.65vw,19.5px);
+  text-shadow:0 1px 12px rgba(4,3,12,.92),0 0 3px rgba(4,3,12,.8);}
+.overline{color:#CBB06E;text-shadow:0 1px 8px rgba(4,3,12,.8);}
+.sub-latin{text-shadow:0 1px 10px rgba(4,3,12,.85);}
+h1.foil{filter:drop-shadow(0 2px 14px rgba(4,3,12,.75));}
+/* let the castle lift a touch out of the dark */
+#castle svg{filter:brightness(1.1) saturate(1.06);}
 /* the archive panel sits on night, not parchment: the secondary action needs a dark variant */
 .archive .act-sec{color:#E8D5A6;border-color:rgba(232,213,166,.44);background:rgba(232,213,166,.07);}
 .archive .act-sec:hover{color:#FFF8E2;border-color:rgba(232,213,166,.82);background:rgba(232,213,166,.17);}
@@ -877,7 +880,7 @@ em,i,cite,
       </g>
     
         <!-- the four house banners -->
-        <g>
+        <g transform="translate(0,104)">
           <defs>
             <linearGradient id="bannerShade" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0" stop-color="#000" stop-opacity=".34"/>
@@ -1695,14 +1698,14 @@ em,i,cite,
       var ax=x+(right?w*.78:-w*.78), ay=head+28;
       var tx=ax+(right?armLen*.5:-armLen*.5), ty=ay-armLen;
       var wtx=tx+(right?16:-16), wty=ty-36;
-      var dx=(right?1:-1)*(30+vr()*70);
+      var blen=150+vr()*52, btopY=Math.max(48,wty-blen), bdrift=(right?1:-1)*(5+vr()*12), bhw=18+vr()*5;
       fig+='<path d="M'+(x-w)+' '+ground+' q'+(w*.2)+' -'+(hgt*.62)+' '+(w*.62)+' -'+(hgt*.72)+
            ' q'+(w*.38)+' -'+(hgt*.1)+' '+(w*.76)+' 0 q'+(w*.42)+' '+(hgt*.1)+' '+(w*.62)+' '+(hgt*.72)+' z" fill="#04050C"/>';
       fig+='<circle cx="'+x+'" cy="'+(head+12)+'" r="'+(w*.46).toFixed(1)+'" fill="#04050C"/>';
       fig+='<path d="M'+(x-w*.6)+' '+(head+30)+' q'+(w*.6)+' -'+(w*.95)+' '+(w*1.2)+' 0 z" fill="#04050C"/>';
       fig+='<path d="M'+ax+' '+ay+' L'+tx+' '+ty+'" stroke="#04050C" stroke-width="'+(w*.3).toFixed(1)+'" stroke-linecap="round"/>';
       fig+='<path d="M'+tx+' '+ty+' L'+wtx+' '+wty+'" stroke="#1E1610" stroke-width="2.8" stroke-linecap="round"/>';
-      beams+='<path class="wbeam" d="M'+(wtx-5)+' '+wty+' L'+(wtx+dx-26)+' 0 L'+(wtx+dx+26)+' 0 L'+(wtx+5)+' '+wty+' z" fill="url(#beamG)"/>';
+      beams+='<path class="wbeam" d="M'+(wtx-4)+' '+wty+' L'+(wtx+bdrift-bhw).toFixed(0)+' '+btopY.toFixed(0)+' L'+(wtx+bdrift+bhw).toFixed(0)+' '+btopY.toFixed(0)+' L'+(wtx+4)+' '+wty+' z" fill="url(#beamG)"/>';
       tips+='<g class="wtip">'+
         '<circle cx="'+wtx+'" cy="'+wty+'" r="34" fill="#BFE4FF" opacity=".16" filter="url(#vb)"/>'+
         '<circle cx="'+wtx+'" cy="'+wty+'" r="14" fill="#DFF2FF" opacity=".5" filter="url(#vbs)"/>'+
@@ -1718,8 +1721,8 @@ em,i,cite,
       '<defs><filter id="vb"><feGaussianBlur stdDeviation="11"/></filter>'+
       '<filter id="vbs"><feGaussianBlur stdDeviation="4"/></filter>'+
       '<linearGradient id="beamG" x1="0" y1="1" x2="0" y2="0">'+
-      '<stop offset="0%" stop-color="#CFE9FF" stop-opacity=".55"/>'+
-      '<stop offset="45%" stop-color="#9FD8FF" stop-opacity=".2"/>'+
+      '<stop offset="0%" stop-color="#CFE9FF" stop-opacity=".42"/>'+
+      '<stop offset="50%" stop-color="#9FD8FF" stop-opacity=".13"/>'+
       '<stop offset="100%" stop-color="#9FD8FF" stop-opacity="0"/></linearGradient>'+
       '<linearGradient id="vg" x1="0" y1="0" x2="0" y2="1">'+
       '<stop offset="0%" stop-color="#0B1026" stop-opacity="0"/><stop offset="100%" stop-color="#0B1026" stop-opacity=".92"/></linearGradient></defs>'+
